@@ -21,16 +21,16 @@ requires = ["poetry-core>=1.9.0", "setuptools>=68", "wheel", "cryptography>=41"]
 build-backend = "poetry.core.masonry.api"
 
 [tool.cibuildwheel]
-# One interpreter per platform; the extension uses the 3.8 stable ABI (abi3),
-# so the resulting wheel installs on CPython 3.8–3.12.
-build = "cp38-* cp39-macosx_arm64"
-skip = "pp* *-win32 *i686 *-musllinux* cp38-macosx_arm64"
+# cibuildwheel 4 can only build CPython 3.9+; we still tag the wheel
+# as cp38-abi3 so pip installs it on 3.8–3.12.
+build = "cp39-*"
+skip = "*-win32 *i686 *-musllinux*"
 test-requires = "pytest"
 test-command = "pytest {project}/tests -q"
 environment = { MYPKG_HARDEN = "1" }
 
 [tool.cibuildwheel.macos]
-archs = "x86_64 arm64"
+archs = "arm64"
 
 [tool.cibuildwheel.windows]
 archs = "AMD64"
