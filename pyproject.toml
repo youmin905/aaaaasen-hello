@@ -1,0 +1,39 @@
+[tool.poetry]
+name = "aaaaasen-hello"
+version = "0.1.0"
+description = "Protected native Python module (wheels only)"
+authors = ["aaaaasen <3039538303@qq.com>"]
+packages = [{ include = "mypkg.py", from = "src" }]
+
+[tool.poetry.dependencies]
+python = ">=3.8,<3.13"
+
+[tool.poetry.group.dev.dependencies]
+pytest = ">=7.4"
+cryptography = ">=41.0"
+
+[tool.poetry.build]
+script = "ext_build.py"
+generate-setup-file = true
+
+[build-system]
+requires = ["poetry-core>=1.9.0", "setuptools>=68", "wheel", "cryptography>=41"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.cibuildwheel]
+# One interpreter per platform; the extension uses the 3.8 stable ABI (abi3),
+# so the resulting wheel installs on CPython 3.8–3.12.
+build = "cp38-* cp39-macosx_arm64"
+skip = "pp* *-win32 *i686 *-musllinux* cp38-macosx_arm64"
+test-requires = "pytest"
+test-command = "pytest {project}/tests -q"
+environment = { MYPKG_HARDEN = "1" }
+
+[tool.cibuildwheel.macos]
+archs = "x86_64 arm64"
+
+[tool.cibuildwheel.windows]
+archs = "AMD64"
+
+[tool.cibuildwheel.linux]
+archs = "x86_64 aarch64"
